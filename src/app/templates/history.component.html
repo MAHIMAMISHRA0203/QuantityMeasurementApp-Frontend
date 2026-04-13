@@ -1,0 +1,26 @@
+<section class="app-shell">
+  <h2>Operation History</h2>
+
+  <p class="message">{{ message }}</p>
+
+  <button (click)="clear()" class="clear-btn">Clear History (Backend)</button>
+
+  <table *ngIf="history.length > 0" class="history-table">
+    <thead>
+      <tr>
+        <th>Operation</th>
+        <th>Details</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let op of history">
+        <td>{{ op.operation || 'N/A' }}</td>
+        <td>{{ op.operand1 || '' }} {{ op.operand2 || '' }}</td>
+        <td>{{ op.result || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="history.length === 0">No history yet.</p>
+</section>

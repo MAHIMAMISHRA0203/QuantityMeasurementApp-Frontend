@@ -1,0 +1,16 @@
+<div class="layout">
+  <header class="topbar" *ngIf="showNavbar">
+    <h1>{{ title }}</h1>
+    <nav>
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/history" routerLinkActive="active">History</a>
+      <div class="user-section">
+        <span class="welcome-user">👋 Welcome, {{ currentUsername }}!</span>
+        <button (click)="logout()" class="logout-btn">🚪 Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>

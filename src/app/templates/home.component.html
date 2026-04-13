@@ -1,0 +1,87 @@
+<section class="app-shell">
+
+  <!-- ✅ Navbar -->
+
+
+  <div class="header-section">
+    <h2>{{ title }}</h2>
+    <div class="header-controls">
+      <button (click)="toggleDarkMode()" class="theme-toggle" [class.dark]="isDarkMode">
+        {{ isDarkMode ? '☀️' : '🌙' }}
+      </button>
+      <div class="stats">
+        <span class="stat">🔢 {{ conversionCount }} conversions</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-banner" *ngIf="currentTip">
+    <span class="tip-icon">💡</span>
+    <span class="tip-text">{{ currentTip }}</span>
+  </div>
+
+  <div class="categories-grid">
+    <button *ngFor="let cat of categories" (click)="changeCategory(cat.key)" class="category-btn"
+      [class.active]="selectedCategory === cat.key">
+      <span class="category-icon">{{ cat.icon }}</span>
+      <span class="category-label">{{ cat.label }}</span>
+    </button>
+  </div>
+
+  <div class="grid">
+    <label>
+      Value
+      <input type="number" [(ngModel)]="value" [class.loading]="isLoading" />
+    </label>
+
+    <label>
+      From
+      <select [(ngModel)]="fromUnit" [disabled]="isLoading">
+        <option *ngFor="let unit of activeUnits" [value]="unit.key">{{ unit.label }}</option>
+      </select>
+    </label>
+
+    <label>
+      To
+      <select [(ngModel)]="toUnit" [disabled]="isLoading">
+        <option *ngFor="let unit of activeUnits" [value]="unit.key">{{ unit.label }}</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="button-row">
+    <button (click)="convert()" class="primary" [disabled]="isLoading">
+      <span *ngIf="isLoading" class="spinner">⏳</span>
+      <span *ngIf="!isLoading">🚀 Convert</span>
+    </button>
+    <button (click)="swapUnits()" type="button" [disabled]="isLoading">
+      🔄 Swap
+    </button>
+  </div>
+
+  <div class="result" *ngIf="result !== null" [@resultAnimation]>
+    <div class="result-header">
+      <span class="result-icon">✨</span>
+      <strong>Result:</strong>
+    </div>
+    <div class="result-content">
+      <span class="input-value">{{ value }}</span>
+      <span class="input-unit">{{ unitLabel(selectedCategory, fromUnit) }}</span>
+      <span class="equals">=</span>
+      <span class="output-value">{{ result }}</span>
+      <span class="output-unit">{{ resultUnit }}</span>
+    </div>
+  </div>
+  <div class="favorites" *ngIf="favoriteConversions.length > 0">
+    <div class="favorites-header">
+      <h3>⭐ Favorite Conversions</h3>
+      <button (click)="clearFavorites()" class="clear-favorites">🗑️</button>
+    </div>
+    <ul class="favorites-list">
+      <li *ngFor="let fav of favoriteConversions" class="favorite-item">
+        {{ fav }}
+      </li>
+    </ul>
+  </div>
+
+</section>

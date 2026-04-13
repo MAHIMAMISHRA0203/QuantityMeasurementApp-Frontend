@@ -1,0 +1,111 @@
+.app-shell {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #e5e7eb;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00ff96, #00d4aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.message {
+  text-align: center;
+  font-weight: 600;
+  padding: 0.875rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  background: rgba(0, 255, 150, 0.06);
+  color: #00ff96;
+  border: 1px solid rgba(0, 255, 150, 0.15);
+  font-size: 0.875rem;
+}
+
+.clear-btn {
+  display: block;
+  margin: 0 auto 2rem;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  background: rgba(255, 68, 68, 0.08);
+  color: #ff6b6b;
+  border-radius: 10px;
+  padding: 0.7rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+  background: rgba(255, 68, 68, 0.15);
+  border-color: rgba(255, 68, 68, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(255, 68, 68, 0.15);
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 150, 0.1);
+}
+
+.history-table th {
+  background: rgba(0, 255, 150, 0.06);
+  font-weight: 700;
+  color: #00ff96;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 255, 150, 0.15);
+}
+
+.history-table td {
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  color: #9ca3af;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.history-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.history-table tbody tr:hover {
+  background: rgba(0, 255, 150, 0.03);
+}
+
+.history-table tbody tr:hover td {
+  color: #e5e7eb;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+p {
+  text-align: center;
+  color: #4b5563;
+  font-size: 0.9rem;
+  padding: 3rem;
+}
+
+@media (max-width: 640px) {
+  .history-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .history-table th,
+  .history-table td {
+    min-width: 120px;
+  }
+}
